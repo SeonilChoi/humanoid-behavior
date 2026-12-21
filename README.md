@@ -52,6 +52,28 @@ python -m venv .venv
 - `--wav_dir <폴더>`를 주면 소리를 내지 않고 파일로만 남긴다.
 - 시험: `pytest`. 모델까지 시험하려면 `HUMANOID_SPEECH_MODEL`에 모델 폴더를 준다.
 
+### 합성 시간과 메모리 재기 (`tools/speech_bench.py`)
+
+온보드 컴퓨터에서 말하기가 얼마나 걸리고 메모리를 얼마나 쓰는지 잰다. 소리를 내지 않고, 아무것도 보내지 않는다.
+
+```
+.venv/bin/python tools/speech_bench.py --threads 1,2,4 --out speech_bench.json
+```
+
+| 출력 | 뜻 |
+|---|---|
+| `synth_s` | 한 문장을 만드는 시간 (여러 번 중 가장 빠른 것) |
+| `audio_s` | 만들어진 소리의 길이 |
+| `ratio` | `synth_s / audio_s`. 1보다 작으면 밀리지 않고 말한다 |
+| `first sentence` | 켠 뒤 첫 문장에 걸리는 시간 |
+| `peak memory` | 이 프로그램이 쓴 최대 메모리 |
+
+- 문장은 `tools/speech_bench_sentences.txt`에 있다 (한국어 6, 영어 6). `--sentences`로 바꾼다.
+- `--threads`에 여러 값을 주면 값마다 새로 실행해 따로 잰다. 말하기 프로그램은 4를 쓴다.
+- `--loop <초>`는 표를 낸 뒤 그 시간 동안 계속 합성한다. 컨트롤러 주기 시험(humanoid-controller `loop_jitter`)의 부하로 쓴다.
+- `--wav_dir <폴더>`를 주면 소리 파일을 남긴다.
+- 통과 기준은 아직 없다. 먼저 재서 기준값으로 삼는다.
+
 ## 연결
 
 - 다른 구성 요소와는 `humanoid-interfaces`의 메시지로만 주고받는다.

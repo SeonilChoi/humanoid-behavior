@@ -1,0 +1,13 @@
+# Sentences for tools/speech_bench.py: one per line, short and long, Korean and English. Lines with # are skipped.
+네.
+안녕하세요. 저는 아티입니다.
+앞에 장애물이 있어서 멈췄습니다.
+지금부터 앞으로 천천히 걷겠습니다. 주변을 비워 주세요.
+배터리가 얼마 남지 않았습니다. 시험을 마치고 충전해 주세요.
+요청하신 동작은 지금 할 수 없습니다. 조이스틱 모드에서는 운영자만 로봇을 움직일 수 있습니다.
+Yes.
+Hello. I am Arti.
+I stopped because something is in front of me.
+I will walk forward slowly now. Please keep the area clear.
+The battery is low. Please finish the test and charge me.
+I cannot do that right now. In joystick mode only the operator can move the robot.
