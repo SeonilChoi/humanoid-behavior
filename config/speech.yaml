@@ -1,0 +1,9 @@
+# Voice of the speaker program. One robot, one voice: copy this file per robot to change it.
+model_dir: ../model            # folder of the speech model files, relative to this file (not in the repository)
+voice: 7                       # preset number in the model
+speed: 1.0
+steps: 8                       # quality steps of the model; fewer is faster
+carrier_hz: 110                # fixed pitch of the robot tone
+carrier_mix: 0.5               # 0 = natural voice only, 1 = robot tone only
+languages: [ko, en]            # one language per sentence, picked from the text
+max_length: 200                # longer text is dropped (the sender already checks; this is a second guard)
